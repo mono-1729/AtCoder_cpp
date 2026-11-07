@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-
+// https://github.com/mono-1729/AtCoder_cpp/blob/main/library/math/%E3%83%A9%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B8%E3%83%A5%E8%A3%9C%E9%96%93.cpp
 namespace poly {
 
 // 点 (0, y[0]), (1, y[1]), ..., (n, y[n]) を通る多項式を補間する。

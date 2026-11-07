@@ -230,5 +230,19 @@ namespace geometry {
         }
         return res;
     }
+    // 多角形の面積（頂点が周回順に並んでいる前提）
+    D polygon_area(const Polygon &ps) {
+        int n = ps.size();
+        D res = 0;
+        rep(i, 0, n) {
+            res += cross(ps[i], ps[(i+1)%n]);
+        }
+        return abs(res) / 2.0;
+    }
+
+    // 凸包の面積
+    D convex_hull_area(Polygon ps) {
+        return polygon_area(convex_hull(ps));
+    }
 };
 using namespace geometry;
