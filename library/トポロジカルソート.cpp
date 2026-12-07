@@ -22,31 +22,31 @@ using mint = modint998244353;
 // https://github.com/mono-1729/AtCoder_cpp/blob/main/library/%E3%83%88%E3%83%9D%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%BD%E3%83%BC%E3%83%88.cpp
 class tsort {
 public:
-	int V;
-	vector<vector<int> > G;
-	vector<int> deg,res;
-	tsort(int node_size) : V(node_size), G(V), deg(V, 0){}
-	void add_edge(int from,int to){
+	ll V;
+	vector<vector<ll> > G;
+	vector<ll> deg,res;
+	tsort(ll node_size) : V(node_size), G(V), deg(V, 0){}
+	void add_edge(ll from,ll to){
 		G[from].push_back(to);
 		deg[to]++;
 	}
-	bool solve() {
-		queue<int> que;
-		for(int i = 0; i < V; i++){
+	vector<ll> solve() {
+		queue<ll> que;
+		for(ll i = 0; i < V; i++){
 			if(deg[i] == 0){
 				que.push(i);
 			}
 		}
 		while(!que.empty()){
-			int p = que.front();
+			ll p = que.front();
 			que.pop();
 			res.push_back(p);
-			for(int v : G[p]){
+			for(ll v : G[p]){
 				if(--deg[v] == 0){
 					que.push(v);
 				}
 			}
 		}
-		return (*max_element(deg.begin(),deg.end()) == 0);
+		return res;
 	}
 };

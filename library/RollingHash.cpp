@@ -95,7 +95,7 @@ public:
     }
     
     // 開区間 [l, r) の hash 値を求める
-    ull get(int l, int r = -1){
+    ull get(int l, int r = -1) const {
         if(r == -1) r = n;
         assert(l <= r);
         if(l == r) return 0LL;
@@ -103,12 +103,12 @@ public:
     }
 
     // hash a+b を求める（b の文字列としてのサイズが必要）
-    ull unite(ull a, ull b, int bsize){
+    ull unite(ull a, ull b, int bsize) const {
         return calcMod(mul(a, powmemo[bsize])+b);
     }
 
     // 開区間 [l1, r1) と ハッシュテーブル b の開区間 [l2, r2) における最長共通接頭辞
-    int LCP(const RollingHash &b, int l1, int r1, int l2, int r2) {
+    int LCP(const RollingHash &b, int l1, int r1, int l2, int r2) const {
         int len = min(r1 - l1, r2 - l2);
         int low = -1, high = len + 1;
         while(high - low > 1) {
